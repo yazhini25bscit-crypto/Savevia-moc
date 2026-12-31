@@ -176,7 +176,7 @@ class _SchemesScreenState extends State<SchemesScreen> {
                 child: ListView.separated(
                   scrollDirection: Axis.horizontal,
                   itemCount: _quickKeywords.length,
-                  separatorBuilder: (_, __) => const SizedBox(width: 6),
+                  separatorBuilder: (_, _) => const SizedBox(width: 6),
                   itemBuilder: (context, index) {
                     final keyword = _quickKeywords[index];
                     final active = widget.store.searchQuery.toLowerCase() ==

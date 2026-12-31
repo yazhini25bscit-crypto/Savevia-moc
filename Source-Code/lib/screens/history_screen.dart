@@ -484,18 +484,21 @@ class _BookmarkedChecklistCard extends StatelessWidget {
                               : AppColors.lightBorder),
                     ),
                   ),
-                  child: CheckboxListTile(
-                    dense: true,
-                    value: step.isCompleted,
-                    activeColor: AppColors.primaryGreen,
-                    onChanged: (_) => onToggleStep(step.id),
-                    title: Text(
-                      step.title,
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        fontWeight: FontWeight.w600,
-                        decoration: step.isCompleted
-                            ? TextDecoration.lineThrough
-                            : null,
+                  child: Material(
+                    type: MaterialType.transparency,
+                    child: CheckboxListTile(
+                      dense: true,
+                      value: step.isCompleted,
+                      activeColor: AppColors.primaryGreen,
+                      onChanged: (_) => onToggleStep(step.id),
+                      title: Text(
+                        step.title,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          fontWeight: FontWeight.w600,
+                          decoration: step.isCompleted
+                              ? TextDecoration.lineThrough
+                              : null,
+                        ),
                       ),
                     ),
                   ),

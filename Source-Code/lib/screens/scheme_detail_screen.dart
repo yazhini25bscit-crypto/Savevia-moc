@@ -295,30 +295,33 @@ class _SchemeDetailScreenState extends State<SchemeDetailScreen> {
                                           : AppColors.lightBorder),
                                 ),
                               ),
-                              child: CheckboxListTile(
-                                value: step.isCompleted,
-                                activeColor: AppColors.primaryGreen,
-                                checkboxShape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(6),
-                                ),
-                                onChanged: (_) => widget.store
-                                    .toggleChecklistStep(
-                                      scheme.id,
-                                      step.id,
-                                    ),
-                                title: Text(
-                                  step.title,
-                                  style: theme.textTheme.bodyMedium?.copyWith(
-                                    fontWeight: FontWeight.w700,
-                                    decoration: step.isCompleted
-                                        ? TextDecoration.lineThrough
-                                        : null,
+                              child: Material(
+                                type: MaterialType.transparency,
+                                child: CheckboxListTile(
+                                  value: step.isCompleted,
+                                  activeColor: AppColors.primaryGreen,
+                                  checkboxShape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(6),
                                   ),
-                                ),
-                                subtitle: Text(
-                                  step.detail,
-                                  style: theme.textTheme.bodySmall?.copyWith(
-                                    color: theme.colorScheme.onSurfaceVariant,
+                                  onChanged: (_) => widget.store
+                                      .toggleChecklistStep(
+                                        scheme.id,
+                                        step.id,
+                                      ),
+                                  title: Text(
+                                    step.title,
+                                    style: theme.textTheme.bodyMedium?.copyWith(
+                                      fontWeight: FontWeight.w700,
+                                      decoration: step.isCompleted
+                                          ? TextDecoration.lineThrough
+                                          : null,
+                                    ),
+                                  ),
+                                  subtitle: Text(
+                                    step.detail,
+                                    style: theme.textTheme.bodySmall?.copyWith(
+                                      color: theme.colorScheme.onSurfaceVariant,
+                                    ),
                                   ),
                                 ),
                               ),
@@ -877,28 +880,32 @@ class _DocumentChecklistCard extends StatelessWidget {
                               : AppColors.lightBorder),
                     ),
                   ),
-                  child: CheckboxListTile(
-                    dense: true,
-                    value: ready,
-                    activeColor: AppColors.primaryGreen,
-                    checkboxShape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(6),
-                    ),
-                    onChanged: (_) => store.toggleDocumentReady(scheme.id, doc),
-                    title: Text(
-                      doc,
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        fontWeight: FontWeight.w600,
-                        decoration: ready ? TextDecoration.lineThrough : null,
+                  child: Material(
+                    type: MaterialType.transparency,
+                    child: CheckboxListTile(
+                      dense: true,
+                      value: ready,
+                      activeColor: AppColors.primaryGreen,
+                      checkboxShape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(6),
                       ),
-                    ),
-                    subtitle: Text(
-                      ready ? 'Ready' : 'Tap to mark document ready',
-                      style: theme.textTheme.labelSmall?.copyWith(
-                        color: ready
-                            ? AppColors.primaryGreen
-                            : theme.colorScheme.onSurfaceVariant,
-                        fontWeight: FontWeight.w600,
+                      onChanged: (_) =>
+                          store.toggleDocumentReady(scheme.id, doc),
+                      title: Text(
+                        doc,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          fontWeight: FontWeight.w600,
+                          decoration: ready ? TextDecoration.lineThrough : null,
+                        ),
+                      ),
+                      subtitle: Text(
+                        ready ? 'Ready' : 'Tap to mark document ready',
+                        style: theme.textTheme.labelSmall?.copyWith(
+                          color: ready
+                              ? AppColors.primaryGreen
+                              : theme.colorScheme.onSurfaceVariant,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     ),
                   ),

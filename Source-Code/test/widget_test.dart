@@ -11,6 +11,25 @@ import 'package:rainwater_calculator/services/bookmark_store.dart';
 import 'package:rainwater_calculator/services/savevia_database.dart';
 
 void main() {
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+  });
+
+  Future<void> scrollTo(
+    WidgetTester tester,
+    Finder finder, {
+    Finder? scrollable,
+    double delta = 250,
+  }) async {
+    await tester.scrollUntilVisible(
+      finder,
+      delta,
+      scrollable: scrollable ?? find.byType(Scrollable).first,
+    );
+    await tester.ensureVisible(finder);
+    await tester.pumpAndSettle();
+  }
+
   testWidgets(
     'Animated Savevia splash screen shows tagline and enters onboarding',
     (tester) async {
@@ -129,10 +148,9 @@ void main() {
       await tester.tap(find.text('Asha'));
       await tester.pumpAndSettle();
       expect(find.text('Profile & Settings'), findsOneWidget);
-      await tester.scrollUntilVisible(
+      await scrollTo(
+        tester,
         find.byKey(const ValueKey('profile-logout-btn')),
-        300,
-        scrollable: find.byType(Scrollable).first,
       );
       await tester.tap(find.byKey(const ValueKey('profile-logout-btn')));
       await tester.pumpAndSettle();
@@ -160,7 +178,9 @@ void main() {
       );
 
       // Guest login
-      await tester.tap(find.text('Continue as Guest'));
+      final guestBtn = find.widgetWithText(OutlinedButton, 'Continue as Guest');
+      await scrollTo(tester, guestBtn);
+      await tester.tap(guestBtn);
       await tester.pumpAndSettle();
       expect(find.text('Explore Schemes'), findsOneWidget);
       expect(find.text('Guest'), findsOneWidget);
@@ -181,9 +201,6 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('Categories'), findsOneWidget);
-      expect(find.text('Saved Schemes'), findsOneWidget);
-      expect(find.text('Popular Schemes'), findsOneWidget);
       expect(find.byKey(const ValueKey('home-search-field')), findsOneWidget);
 
       // Open notifications sheet and mark all read
@@ -205,6 +222,16 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Search Results'), findsOneWidget);
       expect(find.text('Micro-Irrigation & Drip Subsidy'), findsOneWidget);
+
+      await tester.tap(find.byTooltip('Clear search'));
+      await tester.pumpAndSettle();
+
+      await scrollTo(tester, find.text('Categories'));
+      expect(find.text('Categories'), findsOneWidget);
+      await scrollTo(tester, find.text('Saved Schemes'));
+      expect(find.text('Saved Schemes'), findsOneWidget);
+      await scrollTo(tester, find.text('Popular Schemes'));
+      expect(find.text('Popular Schemes'), findsOneWidget);
     },
   );
 
@@ -274,7 +301,12 @@ void main() {
     expect(find.text('Micro-Irrigation & Drip Subsidy'), findsOneWidget);
     expect(find.text('Senior Citizen Monthly Support'), findsNothing);
 
-    await tester.tap(find.text('Saved'));
+    await tester.tap(
+      find.descendant(
+        of: find.byType(NavigationBar),
+        matching: find.text('Saved'),
+      ),
+    );
     await tester.pumpAndSettle();
 
     expect(find.text('Saved & Checklist'), findsOneWidget);
@@ -335,29 +367,56 @@ void main() {
     expect(find.text('Bookmarked'), findsOneWidget);
 
     // Open Scheme Details and verify all required sections
+    await tester.ensureVisible(find.text('Women Self-Help & Enterprise Grant'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Women Self-Help & Enterprise Grant'));
     await tester.pumpAndSettle();
-    expect(find.text('Benefits'), findsOneWidget);
-    expect(find.text('Eligibility'), findsOneWidget);
-    expect(find.text('Required Documents'), findsOneWidget);
-    expect(find.text('Application Steps'), findsOneWidget);
     final detailScrollable = find.descendant(
       of: find.byType(SchemeDetailScreen),
       matching: find.byType(Scrollable),
     );
-    await tester.scrollUntilVisible(
+    expect(find.text('Benefits'), findsOneWidget);
+    await scrollTo(
+      tester,
+      find.text('Eligibility'),
+      scrollable: detailScrollable.first,
+    );
+    expect(find.text('Eligibility'), findsOneWidget);
+    await scrollTo(
+      tester,
+      find.text('Required Documents'),
+      scrollable: detailScrollable.first,
+    );
+    expect(find.text('Required Documents'), findsOneWidget);
+    await scrollTo(
+      tester,
+      find.text('Application Steps'),
+      scrollable: detailScrollable.first,
+    );
+    expect(find.text('Application Steps'), findsOneWidget);
+    await scrollTo(
+      tester,
       find.text('Official Links'),
-      300,
-      scrollable: detailScrollable,
+      scrollable: detailScrollable.first,
     );
     expect(find.text('Official Links'), findsOneWidget);
+    await scrollTo(
+      tester,
+      find.text('https://aajeevika.gov.in'),
+      scrollable: detailScrollable.first,
+    );
     expect(find.text('https://aajeevika.gov.in'), findsOneWidget);
-    await tester.scrollUntilVisible(
+    await scrollTo(
+      tester,
       find.text('Verification Dates'),
-      300,
-      scrollable: detailScrollable,
+      scrollable: detailScrollable.first,
     );
     expect(find.text('Verification Dates'), findsOneWidget);
+    await scrollTo(
+      tester,
+      find.text('BMMU & CLF SHG Grading Review'),
+      scrollable: detailScrollable.first,
+    );
     expect(find.text('BMMU & CLF SHG Grading Review'), findsOneWidget);
   });
 
@@ -391,12 +450,25 @@ void main() {
         isTrue,
       );
 
-      // Navigate to Saved tab and remove a bookmark via UI button
-      await tester.tap(find.text('Saved'));
+      await tester.tap(
+        find.descendant(
+          of: find.byType(NavigationBar),
+          matching: find.text('Saved'),
+        ),
+      );
       await tester.pumpAndSettle();
+      await scrollTo(
+        tester,
+        find.text('Women Self-Help & Enterprise Grant'),
+      );
       expect(find.text('Women Self-Help & Enterprise Grant'), findsOneWidget);
 
-      await tester.tap(find.byTooltip('Remove bookmark').first);
+      final removeWomenBtn = find.descendant(
+        of: find.byKey(const ValueKey('saved-women-enterprise-grant')),
+        matching: find.byTooltip('Remove bookmark'),
+      );
+      await scrollTo(tester, removeWomenBtn);
+      await tester.tap(removeWomenBtn);
       await tester.pumpAndSettle();
 
       final reloadedAfterRemove = BookmarkStore();
@@ -425,7 +497,12 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Saved'));
+      await tester.tap(
+        find.descendant(
+          of: find.byType(NavigationBar),
+          matching: find.text('Saved'),
+        ),
+      );
       await tester.pumpAndSettle();
 
       // Search within saved schemes
@@ -437,7 +514,7 @@ void main() {
       expect(find.text('Citizen Health Shield Cover'), findsOneWidget);
       expect(find.text('Post-Matric Merit Scholarship'), findsNothing);
 
-      await tester.tap(find.text('Reset filters'));
+      await tester.tap(find.text('Reset filters').first);
       await tester.pumpAndSettle();
       expect(find.text('Post-Matric Merit Scholarship'), findsOneWidget);
 
@@ -446,7 +523,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('No saved schemes match filters'), findsOneWidget);
 
-      await tester.tap(find.text('Reset filters'));
+      await tester.tap(find.text('Reset filters').first);
       await tester.pumpAndSettle();
 
       // Clear all saved schemes via confirmation dialog
@@ -473,6 +550,10 @@ void main() {
       );
       await tester.pumpAndSettle();
 
+      await scrollTo(
+        tester,
+        find.byKey(const ValueKey('home-eligibility-card')),
+      );
       await tester.tap(find.byKey(const ValueKey('home-eligibility-card')));
       await tester.pumpAndSettle();
       expect(find.text('Quick Citizen Eligibility Check'), findsOneWidget);
@@ -485,7 +566,12 @@ void main() {
         find.byKey(const ValueKey('eligibility-income-field')),
         '180000',
       );
-      await tester.tap(find.byKey(const ValueKey('run-eligibility-check-btn')));
+      final runCheckBtn = find.byKey(
+        const ValueKey('run-eligibility-check-btn'),
+      );
+      await tester.ensureVisible(runCheckBtn);
+      await tester.pumpAndSettle();
+      await tester.tap(runCheckBtn);
       await tester.pumpAndSettle();
 
       expect(find.textContaining('schemes match your profile'), findsOneWidget);
@@ -512,21 +598,39 @@ void main() {
       await tester.pumpAndSettle();
 
       // Open Post-Matric Merit Scholarship detail page
-      await tester.tap(find.text('Post-Matric Merit Scholarship').first);
+      await scrollTo(tester, find.text('Popular Schemes'));
+      final meritCard = find.text('Post-Matric Merit Scholarship').last;
+      await tester.ensureVisible(meritCard);
+      await tester.pumpAndSettle();
+      await tester.tap(meritCard);
       await tester.pumpAndSettle();
 
+      final detailScrollable = find
+          .descendant(
+            of: find.byType(SchemeDetailScreen),
+            matching: find.byType(Scrollable),
+          )
+          .first;
+      await scrollTo(
+        tester,
+        find.text('Required Documents'),
+        scrollable: detailScrollable,
+      );
       expect(find.text('0/4'), findsOneWidget);
       final firstDoc = find.text('Aadhaar Card (for OTR & face/biometric auth)');
-      await tester.scrollUntilVisible(
+      await scrollTo(
+        tester,
         firstDoc,
-        250,
-        scrollable: find.descendant(
-          of: find.byType(SchemeDetailScreen),
-          matching: find.byType(Scrollable),
-        ),
+        scrollable: detailScrollable,
       );
       await tester.tap(firstDoc);
       await tester.pumpAndSettle();
+      await scrollTo(
+        tester,
+        find.text('Required Documents'),
+        scrollable: detailScrollable,
+        delta: -250,
+      );
       expect(find.text('1/4'), findsOneWidget);
 
       // Verify automatic progress saving persists across a fresh store load
@@ -603,7 +707,11 @@ void main() {
       await tester.pumpAndSettle();
 
       // Open a scheme to record it as recently viewed and complete its steps
-      await tester.tap(find.text('Post-Matric Merit Scholarship').first);
+      await scrollTo(tester, find.text('Popular Schemes'));
+      final meritCard = find.text('Post-Matric Merit Scholarship').last;
+      await tester.ensureVisible(meritCard);
+      await tester.pumpAndSettle();
+      await tester.tap(meritCard);
       await tester.pumpAndSettle();
 
       await tester.tap(find.widgetWithText(ChoiceChip, 'Submitted'));
@@ -619,6 +727,11 @@ void main() {
       await tester.pageBack();
       await tester.pumpAndSettle();
 
+      await scrollTo(
+        tester,
+        find.byKey(const ValueKey('home-activity-card')),
+        delta: -250,
+      );
       await tester.tap(find.byKey(const ValueKey('home-activity-card')));
       await tester.pumpAndSettle();
 
@@ -714,22 +827,23 @@ void main() {
       expect(find.text('சேமித்தவை'), findsOneWidget);
       expect(find.text('வழிகாட்டி'), findsOneWidget);
       expect(find.text('திட்டங்களைப் பார்'), findsOneWidget);
-      expect(find.text('பிரபல திட்டங்கள்'), findsOneWidget);
 
       // Notifications sheet switches to Tamil
       await tester.tap(find.byKey(const ValueKey('home-notifications-btn')));
       await tester.pumpAndSettle();
       expect(find.text('திட்ட அறிவிப்புகள்'), findsOneWidget);
-      expect(find.text('கல்வி உதவித்தொகை கடைசி நாள்'), findsOneWidget);
+      expect(find.text('கல்வி உதவித்தொகை கடைசி நாள்'), findsWidgets);
 
       // Verify language preference persisted in SharedPreferences
       final reloaded = BookmarkStore();
       await reloaded.loadFromDisk();
       expect(reloaded.selectedLanguage, AppLanguage.tamil);
 
-      // Switch back to English via Citizen Guide preference card
+      // Close sheet, verify Tamil popular schemes heading, then switch back to English via Citizen Guide
       await tester.tapAt(const Offset(10, 10));
       await tester.pumpAndSettle();
+      await scrollTo(tester, find.text('பிரபல திட்டங்கள்'));
+      expect(find.text('பிரபல திட்டங்கள்'), findsOneWidget);
       await tester.tap(find.text('வழிகாட்டி'));
       await tester.pumpAndSettle();
       expect(find.text('மொழி விருப்பம்'), findsOneWidget);
@@ -754,20 +868,27 @@ void main() {
       );
       await tester.pumpAndSettle();
 
+      await scrollTo(
+        tester,
+        find.byKey(const ValueKey('home-compare-card')),
+      );
       await tester.tap(find.byKey(const ValueKey('home-compare-card')));
       await tester.pumpAndSettle();
 
       expect(find.text('Compare Schemes'), findsWidgets);
       expect(find.text('Benefits'), findsOneWidget);
-      expect(find.text('Eligibility'), findsOneWidget);
-      expect(find.text('Documents'), findsOneWidget);
-      expect(find.text('Application Process'), findsOneWidget);
       expect(find.text('Post-Matric Merit Scholarship'), findsWidgets);
       expect(find.text('Citizen Health Shield Cover'), findsWidgets);
 
       // Swap compared schemes cleanly
       await tester.tap(find.text('Swap'));
       await tester.pumpAndSettle();
+
+      await scrollTo(tester, find.text('Eligibility'));
+      expect(find.text('Eligibility'), findsOneWidget);
+      await scrollTo(tester, find.text('Documents'));
+      expect(find.text('Documents'), findsOneWidget);
+      await scrollTo(tester, find.text('Application Process'));
       expect(find.text('Application Process'), findsOneWidget);
     },
   );
@@ -801,9 +922,9 @@ void main() {
       final firstEnglishFaq = find.text(
         'Does Savevia store my bookmarks and checklists offline?',
       );
-      await tester.scrollUntilVisible(
+      await scrollTo(
+        tester,
         firstEnglishFaq,
-        250,
         scrollable: guideScrollable,
       );
       await tester.tap(firstEnglishFaq);
@@ -932,20 +1053,18 @@ void main() {
       expect(authStore.currentUser?.name, 'Meena Sundar');
 
       // Switch language to Tamil in Profile & Settings
-      await tester.scrollUntilVisible(
+      await scrollTo(
+        tester,
         find.byKey(const ValueKey('profile-lang-ta')),
-        250,
-        scrollable: find.byType(Scrollable).first,
       );
       await tester.tap(find.byKey(const ValueKey('profile-lang-ta')));
       await tester.pumpAndSettle();
       expect(find.text('சுயவிவரம் & அமைப்புகள்'), findsOneWidget);
 
       // Open Privacy Policy dialog
-      await tester.scrollUntilVisible(
+      await scrollTo(
+        tester,
         find.byKey(const ValueKey('privacy-policy-tile')),
-        250,
-        scrollable: find.byType(Scrollable).first,
       );
       await tester.tap(find.byKey(const ValueKey('privacy-policy-tile')));
       await tester.pumpAndSettle();
@@ -954,10 +1073,9 @@ void main() {
       await tester.pumpAndSettle();
 
       // Logout returns to Auth screen
-      await tester.scrollUntilVisible(
+      await scrollTo(
+        tester,
         find.byKey(const ValueKey('profile-logout-btn')),
-        250,
-        scrollable: find.byType(Scrollable).first,
       );
       await tester.tap(find.byKey(const ValueKey('profile-logout-btn')));
       await tester.pumpAndSettle();

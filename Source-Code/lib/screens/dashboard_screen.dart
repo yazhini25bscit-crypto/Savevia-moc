@@ -471,7 +471,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     child: ListView.separated(
                       scrollDirection: Axis.horizontal,
                       itemCount: SchemeCategory.values.length,
-                      separatorBuilder: (_, __) => const SizedBox(width: 10),
+                      separatorBuilder: (_, _) => const SizedBox(width: 10),
                       itemBuilder: (context, index) {
                         final category = SchemeCategory.values[index];
                         final count = widget.store.schemes
@@ -556,7 +556,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     child: ListView.separated(
                       scrollDirection: Axis.horizontal,
                       itemCount: savedSchemes.length,
-                      separatorBuilder: (_, __) => const SizedBox(width: 10),
+                      separatorBuilder: (_, _) => const SizedBox(width: 10),
                       itemBuilder: (context, index) {
                         final scheme = savedSchemes[index];
                         return _SavedMiniCard(

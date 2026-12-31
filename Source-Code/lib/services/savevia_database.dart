@@ -4,7 +4,6 @@ import 'dart:math';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/app_language.dart';
-import '../models/scheme_bookmark.dart';
 import '../models/scheme_notification.dart';
 
 class ActivityRecord {

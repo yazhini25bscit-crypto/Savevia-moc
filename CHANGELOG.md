@@ -4,6 +4,23 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [ed65d1d] - 2026-12-31 12:15:20 IST
+
+- **Progression**: `ad039ba` --> `eacb26e` --> `ed65d1d`
+- **Old Commit Hash**: `ad039ba` (changelog commit: `eacb26e`)
+- **New Commit Hash**: `ed65d1d`
+- **Timestamp (IST)**: `2026-12-31 12:15:20 IST`
+- **Commit Message**: `docs(readme): document Savevia features, database, workflow, and build instructions`
+
+### Progression Summary
+Replaced template README.md with complete Savevia project details, objectives, end users, and feature summary.
+Documented technologies, SaveviaDatabase schema tables, user workflow, and Flutter build/install commands.
+
+### Keylogger Report
+Confirmed .log session file presence in setup/keylogger/Windows/logs/ during this checkpoint.
+Keylogger log contents were intentionally not accessed or read per repository policy.
+
+---
 ## [ad039ba] - 2026-12-31 12:15:18 IST
 
 - **Progression**: `679aa02` --> `a7c3b13` --> `ad039ba`

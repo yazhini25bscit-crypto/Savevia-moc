@@ -1,99 +1,135 @@
-# <App Name>
+# Savevia — Government Services & Scheme Bookmarks
 
-> **Chest No:** `<Chest Number>`  
-> **Platform:** Android (Flutter)  
-> **Latest Release:** `v1.0.0` — `apk/<AppName>.apk`  
-> **Status:** `<Completed / Prototype / In Progress>`
-
----
-
-## Description
-
-<!-- Write a clear, engaging 6–8 line description covering:
-  1. What the app is and the real-world problem it solves.
-  2. Who the target users are.
-  3. Core workflows (what a user can actually do end-to-end).
-  4. What makes the experience smooth, safe, or practical.
-  5. Whether it runs offline/locally or connects to a backend.
-  6. The overall design approach (e.g., accessible Material 3 UI). -->
-
-`<Line 1: Introduce the app and the problem it addresses.>`
-`<Line 2: Explain who the primary users are and how they benefit.>`
-`<Line 3: Describe the core end-to-end workflow.>`
-`<Line 4: Highlight key capabilities such as search, filtering, tracking, or alerts.>`
-`<Line 5: Explain data storage/persistence and offline support.>`
-`<Line 6: Mention the UI/UX design focus (accessibility, clarity, light/dark mode).>`
-`<Line 7: Note privacy, validation, or safety safeguards included.>`
-`<Line 8: Summarize the current scope (e.g., local demo vs. live multi-user backend).>`
+> **Platform:** Android & Web (Flutter)  
+> **Version:** `v1.0.0`  
+> **Repository:** [Savevia-moc](https://github.com/yazhini25bscit-crypto/Savevia-moc.git)  
+> **Tagline:** *Government schemes made simple*
 
 ---
 
-## Outcome
+## Project Details
 
-<!-- Summarize the concrete results achieved by this application in 3–5 lines or bullets. -->
+**Savevia** is an offline-first Flutter mobile application designed to give citizens simple, structured access to verified government scheme information, eligibility rules, required documents, official `.gov.in` / `.nic.in` portal links, and actionable readiness checklists.
 
-- **User Impact:** `<How the app simplifies, speeds up, or improves the target task.>`
-- **Functional Deliverable:** `<Fully working Flutter prototype with X screens, local persistence, and release APK.>`
-- **Quality & Reliability:** `<Verified with flutter analyze, unit/widget tests, and device/emulator testing.>`
+Many citizens miss out on public benefits or face application rejections because official guidelines are scattered across portals, difficult to compare, and unclear about exact documents or verification dates. Savevia organizes key public schemes into a clean **blue, green, and white** Material 3 experience available in both **English** and **Tamil (`தமிழ்`)**.
 
 ---
 
-## Technology Used
+## Objectives
 
-| Category | Technology / Tool |
-|---|---|
-| **Framework & Language** | Flutter, Dart |
-| **UI & Design** | Material 3 (`ThemeData`, light/dark themes, responsive layout) |
-| **State Management** | `<e.g., Provider / Riverpod / ChangeNotifier>` |
-| **Local Storage / DB** | `<e.g., SQLite (sqflite) / SharedPreferences / Hive>` |
-| **Media & Device APIs** | `<e.g., image_picker, path_provider, notifications, location>` |
-| **Testing & Quality** | `flutter_test`, `flutter analyze` |
-| **Version Control** | Git, GitHub (`commit-progression-changelog-builder` workflow) |
+1. **Simplify Scheme Discovery:** Help citizens find relevant public schemes quickly by name, category, department, or multi-word keywords.
+2. **Eliminate Eligibility Confusion:** Provide an interactive **Eligibility Checker** (age, annual income, occupation, and state) alongside clear real-world citizen examples.
+3. **Prevent Application Rejections:** Offer interactive, auto-saved **Document Checklists** and step-by-step **Application Guidance** before portal submission.
+4. **Support Offline & Bilingual Access:** Persist bookmarks, checklists, activity history, and **Tamil / English** preferences securely on-device without requiring continuous internet access.
+
+---
+
+## End Users
+
+- **Students:** Tracking post-matric scholarships, 14-digit OTR steps, and institute verification dates.
+- **Farmers:** Checking micro-irrigation / drip subsidy eligibility, land extract requirements, and officer inspection timelines.
+- **Women & Self-Help Group (SHG) Members:** Exploring DAY-NRLM / Lakhpati Didi credit linkage, revolving funds, and livelihood planning steps.
+- **Job Seekers & Youth:** Finding free certified vocational training (PMKVY 4.0) via Skill India Digital Hub.
+- **First-Time Urban Homebuyers:** Reviewing PMAY-U 2.0 Interest Subsidy Scheme (ISS) income tiers and loan requirements.
+- **Senior Citizens & Families:** Accessing Ayushman Bharat PM-JAY / Vay Vandana (70+) health cover and IGNOAPS pension guidance.
 
 ---
 
 ## Key Features
 
-- **<Feature 1 Name>:** `<1–2 line explanation of what it does and why it matters.>`
-- **<Feature 2 Name>:** `<1–2 line explanation.>`
-- **<Feature 3 Name>:** `<1–2 line explanation.>`
-- **<Feature 4 Name>:** `<1–2 line explanation.>`
-- **<Feature 5 Name>:** `<1–2 line explanation.>`
-- **<Feature 6 Name>:** `<1–2 line explanation.>`
+- **Animated Splash & Custom Branding:** Blue-green-white animated splash screen with tagline *"Government schemes made simple"* and full Android adaptive + legacy launcher icons (`assets/icon.png` and `mipmap-*`).
+- **3-Step Onboarding with Language Selection:** Introduces scheme search, bookmarking, eligibility, and document checklists with live **English / தமிழ்** switching.
+- **Authentication & Guest Mode:** Login, citizen registration, forgot-password reset, form validation, and instant **Continue as Guest** access.
+- **Home Dashboard:** Live search bar, gradient readiness hero banner, quick cards (**Eligibility Checker**, **Activity Tracker**, **Compare Schemes**), categories strip, saved schemes strip, popular schemes, and notification inbox bell.
+- **7 Citizen Categories:** Education, Agriculture, Healthcare, Women, Employment, Housing, and Senior Citizen.
+- **Multi-Field Search:** Real-time multi-token search by scheme name, category, department, and citizen keywords.
+- **Verified Scheme Details:** Displays benefits, clear citizen examples, eligibility criteria, interactive required documents checklist, numbered application steps, tap-to-copy official `.gov.in` / `.nic.in` portal links, verification dates, and actionable checklist steps.
+- **Bookmarks & Saved Schemes Page:** Persistent add/remove bookmarking with Undo support, saved-scheme search, readiness (`In Progress` / `Ready`) & category filters, and Clear All confirmation.
+- **Eligibility Checker:** Matches schemes using age, annual household income, occupation, and state/UT with detailed matched and unmatched reasons.
+- **Scheme Comparison:** Side-by-side comparison of any two schemes across **Benefits**, **Eligibility**, **Documents**, and **Application Process**.
+- **Activity Tracker:** Tracks bookmarked schemes, completed checklists, recently viewed schemes, and per-scheme application stages (`Bookmarked` → `Preparing Docs` → `Submitted` → `Under Verification` → `Approved`).
+- **Local Notifications:** Supports **Reminders**, **Scheme Updates**, **Pending Documents**, and **Deadlines** with category filters, notification history, and customizable settings.
+- **Tamil & English Localization:** Full bilingual UI across screens, menus, buttons, notifications, and a searchable **Help & FAQ** section.
+- **Profile & Settings:** Profile editing, saved language preference, notification switches, bilingual privacy policy, and logout.
 
 ---
 
-## Screenshots
+## Technologies Used
 
-<!-- Replace or add screenshots saved inside assets/screenshots/ -->
-
-| App Shell | `<Screen 2>` | `<Screen 3>` |
-| :---: | :---: | :---: |
-| ![App Shell](assets/screenshots/01-app-shell.png) | `<!-- assets/screenshots/02-...png -->` | `<!-- assets/screenshots/03-...png -->` |
-
----
-
-## App Icon (Optional)
-
-To set a custom Android app icon:
-1. Upload a square PNG image to `assets/icon.png` (recommended `1024×1024`).
-2. Run inside `Source-Code/`:
-   ```bash
-   flutter pub get
-   dart run flutter_launcher_icons
-   ```
-3. Rebuild the app/APK.
-
-> **No image?** Just leave it — if `assets/icon.png` isn't added, the default Flutter icon stays as-is and nothing breaks.
+| Category | Technology / Tool |
+| :--- | :--- |
+| **Framework & Language** | Flutter, Dart (`^3.14.3`) |
+| **UI System** | Material 3 (`material_ui: ^1.14.0`), custom `AppTheme` (light + dark) |
+| **Local Storage** | `shared_preferences: ^2.5.3` backed by `SaveviaDatabase` |
+| **Security & Integrity** | `SecurityCodec` (salted key-stretched verifiers & `sv1` MAC-sealed records) |
+| **Testing & Linting** | `flutter_test`, `flutter_lints: ^6.0.0` |
+| **App Icon & Branding** | Custom `assets/icon.png` (`1024×1024`) + Android adaptive & density mipmaps |
 
 ---
 
-## Latest Release & APK
+## Database Architecture (`SaveviaDatabase`)
 
-- **Version:** `v1.0.0`
-- **Build Command:** `flutter build apk --release`
-- **APK File:** [`apk/`](apk/) → `apk/<AppName>.apk`
-- **Changelog Entry:** See the top section of [CHANGELOG.md](CHANGELOG.md) for the latest release notes and commit progression.
+Savevia uses an offline-first, sealed local database ([`savevia_database.dart`](Source-Code/lib/services/savevia_database.dart)) at schema version `1`. Sensitive user, session, scheme, checklist, preference, and activity records are serialized and protected with `SecurityCodec.seal(...)` (`sv1.<nonce>.<ciphertext>.<mac>`), rejecting tampered payloads on read.
+
+| Table / Collection | Stored Data |
+| :--- | :--- |
+| **Users & Session** | Citizen profiles (`name`, `email`, per-user `salt`, stretched `verifier`, `isGuest`) and active session |
+| **Schemes** | Seeded verified government schemes + user-added custom scheme bookmarks |
+| **Bookmarks** | Saved scheme IDs persisted immediately on add, remove, or clear-all |
+| **Checklist** | Completed action steps, per-scheme ready documents, and Guide document checks |
+| **Preferences** | Saved language (`en` / `ta`), onboarding completion flag, and `NotificationSettings` |
+| **Activity History** | Recently viewed scheme IDs, per-scheme `ApplicationStage`, notification history, and `ActivityRecord` events |
+
+---
+
+## Application Workflow
+
+```text
+1. Launch & Branding   ──► Animated Savevia Splash Screen ("Government schemes made simple")
+2. First-Run Setup     ──► 3-Step Onboarding + Language Selection (English / தமிழ்)
+3. Access              ──► Sign In, Register, Forgot Password, or Continue as Guest
+4. Discover & Check    ──► Home Dashboard ─► Search / Categories / Eligibility Checker / Compare Schemes
+5. Prepare & Track     ──► Scheme Details ─► Check Required Documents & Action Steps ─► Copy Official .gov.in Link
+6. Monitor Progress    ──► Saved Schemes, Activity Tracker (stages & recent views) & Local Notifications
+```
+
+---
+
+## Installation & Build Instructions
+
+### Prerequisites
+- **Flutter SDK** (latest stable supporting Dart `^3.14.3`)
+- **Android Studio / Android SDK & JDK 17** (for Android APK/AAB builds)
+- **Git**
+
+### Run Locally
+```bash
+# 1. Clone the repository
+git clone https://github.com/yazhini25bscit-crypto/Savevia-moc.git
+cd Savevia-moc/Source-Code
+
+# 2. Install Flutter dependencies
+flutter pub get
+
+# 3. Verify static analysis and tests
+flutter analyze
+flutter test
+
+# 4. Run on an Android device, emulator, or Chrome
+flutter run
+```
+
+### Build Release APK
+```powershell
+cd Source-Code
+flutter build apk --release
+Copy-Item build\app\outputs\flutter-apk\app-release.apk ..\apk\Savevia-1.0.0.apk
+```
+
+Install onto a connected Android device:
+```powershell
+adb install -r ..\apk\Savevia-1.0.0.apk
+```
 
 ---
 
@@ -101,67 +137,22 @@ To set a custom Android app icon:
 
 ```text
 .
-├── Source-Code/        # Flutter application (lib/, android/, web/, test/, pubspec.yaml)
-├── apk/                # Compiled release APK build output
+├── Source-Code/
+│   ├── android/                 # Android manifest, adaptive icons, and Gradle config
+│   ├── lib/
+│   │   ├── l10n/                # Tamil & English AppStrings & FAQs
+│   │   ├── models/              # SchemeBookmark, EligibilityProfile, SchemeNotification, AppLanguage
+│   │   ├── screens/             # Splash, Onboarding, Auth, Home, Schemes, Saved, Guide, Details, Tracker, Comparison, Settings
+│   │   ├── services/            # SaveviaDatabase, AuthStore, BookmarkStore
+│   │   ├── theme/               # Blue-green-white Material 3 light & dark themes
+│   │   ├── utils/               # AuthValidators
+│   │   └── widgets/             # Hero banner, SchemeCard, FadeSlideIn, NotificationsSheet, OfficialLinkTile
+│   ├── test/widget_test.dart    # 19 unit & widget tests
+│   └── pubspec.yaml
+├── apk/                         # Target folder for compiled Savevia-1.0.0.apk
 ├── assets/
-│   └── screenshots/    # App screenshots embedded in README & documentation
-├── .agents/            # Commit progression changelog builder skill
-├── setup/              # Setup scripts (setup.ps1, setup.sh) & workflow instructions
-├── CHANGELOG.md        # Two-commit progression log & release history
-└── README.md           # Project overview & latest release documentation
+│   ├── icon.png                 # 1024×1024 Savevia launcher icon
+│   └── screenshots/             # App screenshots
+├── CHANGELOG.md
+└── README.md
 ```
-
----
-
-## Getting Started (How to Run)
-
-### Prerequisites
-- Flutter SDK (latest stable)
-- Android Studio / Android SDK & JDK (for Android builds)
-- Git
-
-### Run Locally
-```bash
-# 1. Clone the repository
-git clone <your-repo-url>
-cd <repo-folder>
-
-# 2. Install Flutter dependencies
-cd Source-Code
-flutter pub get
-
-# 3. Run the app
-flutter run
-```
-
-### Build Release APK
-```bash
-cd Source-Code
-flutter build apk --release
-```
-Copy the generated APK from `Source-Code/build/app/outputs/flutter-apk/app-release.apk` into `apk/<AppName>.apk`.
-
----
-
-## Testing & Verification
-
-| Check | Command | Result |
-|---|---|---|
-| Static Analysis | `flutter analyze` | `<PASS / Notes>` |
-| Unit & Widget Tests | `flutter test` | `<PASS / X tests passed>` |
-| Release Build | `flutter build apk --release` | `<PASS / File size>` |
-| Device / Emulator Test | `flutter run` | `<Device model & notes>` |
-
----
-
-## Limitations & Future Scope
-
-- **Current Limitations:** `<e.g., Local demo data only; no live cloud backend or push notifications yet.>`
-- **Future Enhancements:** `<e.g., Cloud sync, authentication, real-time notifications, analytics.>`
-
----
-
-## Changelog
-
-Every milestone is tracked using a two-commit progression workflow.  
-View the full history in [CHANGELOG.md](CHANGELOG.md).

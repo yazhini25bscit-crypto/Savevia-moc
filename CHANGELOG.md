@@ -4,6 +4,23 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [2f8941e] - 2026-12-31 12:14:59 IST
+
+- **Progression**: `801731e` --> `8e67853` --> `2f8941e`
+- **Old Commit Hash**: `801731e` (changelog commit: `8e67853`)
+- **New Commit Hash**: `2f8941e`
+- **Timestamp (IST)**: `2026-12-31 12:14:59 IST`
+- **Commit Message**: `feat(details): add scheme detail view with benefits, interactive documents, links, and dates`
+
+### Progression Summary
+Built SchemeDetailScreen displaying benefits, clear example, eligibility, application steps, links, and dates.
+Added interactive auto-saved Required Documents checklist, Application Progress stage selector, and bookmark button.
+
+### Keylogger Report
+Confirmed .log session file presence in setup/keylogger/Windows/logs/ during this checkpoint.
+Keylogger log contents were intentionally not accessed or read per repository policy.
+
+---
 ## [801731e] - 2026-12-31 12:14:55 IST
 
 - **Progression**: `47a773f` --> `a1e7767` --> `801731e`

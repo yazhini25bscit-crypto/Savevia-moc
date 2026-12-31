@@ -4,6 +4,24 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [740407f] - 2026-12-31 12:14:06 IST
+
+- **Progression**: `a937b2b` --> `ac1bbdd` --> `740407f`
+- **Old Commit Hash**: `a937b2b` (changelog commit: `ac1bbdd`)
+- **New Commit Hash**: `740407f`
+- **Timestamp (IST)**: `2026-12-31 12:14:06 IST`
+- **Commit Message**: `feat(models): add NotificationCategory, NotificationSettings, and localized alert models`
+
+### Progression Summary
+Added NotificationCategory for reminders, scheme updates, pending documents, and deadlines.
+Implemented NotificationSettings with category toggles, reminderLeadDays, and JSON serialization.
+Added localizedTitle and localizedMessage on SchemeNotification for Tamil and English alerts.
+
+### Keylogger Report
+Confirmed .log session file presence in setup/keylogger/Windows/logs/ during this checkpoint.
+Keylogger log contents were intentionally not accessed or read per repository policy.
+
+---
 ## [a937b2b] - 2026-12-31 12:14:04 IST
 
 - **Progression**: `07aca20` --> `2774f0f` --> `a937b2b`

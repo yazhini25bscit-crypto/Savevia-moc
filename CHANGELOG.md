@@ -4,6 +4,23 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [c44cc87] - 2026-12-31 12:14:44 IST
+
+- **Progression**: `ab88337` --> `83d0c3e` --> `c44cc87`
+- **Old Commit Hash**: `ab88337` (changelog commit: `83d0c3e`)
+- **New Commit Hash**: `c44cc87`
+- **Timestamp (IST)**: `2026-12-31 12:14:44 IST`
+- **Commit Message**: `feat(onboarding): add 3-step onboarding flow with live language selection`
+
+### Progression Summary
+Built 3-page OnboardingScreen explaining scheme search, bookmarking, eligibility, and document checklists.
+Added interactive language selector chips updating onboarding content live with Skip, Back, and Get Started controls.
+
+### Keylogger Report
+Confirmed .log session file presence in setup/keylogger/Windows/logs/ during this checkpoint.
+Keylogger log contents were intentionally not accessed or read per repository policy.
+
+---
 ## [ab88337] - 2026-12-31 12:14:42 IST
 
 - **Progression**: `b1d857b` --> `0dd3209` --> `ab88337`

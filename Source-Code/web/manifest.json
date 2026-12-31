@@ -1,11 +1,11 @@
 {
-    "name": "rainwater_calculator",
-    "short_name": "rainwater_calculator",
+    "name": "Savevia",
+    "short_name": "Savevia",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#0F4C81",
+    "theme_color": "#0E9F6E",
+    "description": "Savevia — Government schemes made simple.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

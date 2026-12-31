@@ -4,6 +4,24 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [679aa02] - 2026-12-31 12:15:15 IST
+
+- **Progression**: `cd91fb1` --> `82e7014` --> `679aa02`
+- **Old Commit Hash**: `cd91fb1` (changelog commit: `82e7014`)
+- **New Commit Hash**: `679aa02`
+- **Timestamp (IST)**: `2026-12-31 12:15:15 IST`
+- **Commit Message**: `feat(app): wire Citizen Guide, Help & FAQ, Profile & Settings, and SaveviaApp navigation`
+
+### Progression Summary
+Updated GuideScreen with bilingual step-by-step instructions, official portals, and searchable Help & FAQ.
+Added ProfileSettingsScreen with profile editing, language selection, notification toggles, privacy policy, and logout.
+Wired SplashScreen, OnboardingScreen, AuthScreen, and 4-tab shell inside SaveviaApp and main.dart.
+
+### Keylogger Report
+Confirmed .log session file presence in setup/keylogger/Windows/logs/ during this checkpoint.
+Keylogger log contents were intentionally not accessed or read per repository policy.
+
+---
 ## [cd91fb1] - 2026-12-31 12:15:10 IST
 
 - **Progression**: `417707c` --> `890c949` --> `cd91fb1`

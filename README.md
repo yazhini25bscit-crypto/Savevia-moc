@@ -1,117 +1,191 @@
 # Savevia — Government Services & Scheme Bookmarks
 
+**Savevia** is an offline-first Flutter mobile application that helps citizens discover, bookmark, compare, and prepare for government schemes with clear eligibility rules, document checklists, and official portal links.
+
+> **Tagline:** *Government schemes made simple*  
 > **Platform:** Android & Web (Flutter)  
-> **Version:** `v1.0.0`  
-> **Repository:** [Savevia-moc](https://github.com/yazhini25bscit-crypto/Savevia-moc.git)  
-> **Tagline:** *Government schemes made simple*
+> **Version:** `1.0.0+1`  
+> **Repository:** https://github.com/yazhini25bscit-crypto/Savevia-moc.git
 
 ---
 
 ## Project Details
 
-**Savevia** is an offline-first Flutter mobile application designed to give citizens simple, structured access to verified government scheme information, eligibility rules, required documents, official `.gov.in` / `.nic.in` portal links, and actionable readiness checklists.
-
-Many citizens miss out on public benefits or face application rejections because official guidelines are scattered across portals, difficult to compare, and unclear about exact documents or verification dates. Savevia organizes key public schemes into a clean **blue, green, and white** Material 3 experience available in both **English** and **Tamil (`தமிழ்`)**.
+Many citizens miss government benefits or face application rejections because scheme rules and document lists are scattered across multiple portals. **Savevia** brings verified government scheme details into a simple, accessible Material 3 app designed in a clean **blue, green, and white** theme with full **English** and **Tamil (`தமிழ்`)** support.
 
 ---
 
 ## Objectives
 
-1. **Simplify Scheme Discovery:** Help citizens find relevant public schemes quickly by name, category, department, or multi-word keywords.
-2. **Eliminate Eligibility Confusion:** Provide an interactive **Eligibility Checker** (age, annual income, occupation, and state) alongside clear real-world citizen examples.
-3. **Prevent Application Rejections:** Offer interactive, auto-saved **Document Checklists** and step-by-step **Application Guidance** before portal submission.
-4. **Support Offline & Bilingual Access:** Persist bookmarks, checklists, activity history, and **Tamil / English** preferences securely on-device without requiring continuous internet access.
-
----
-
-## End Users
-
-- **Students:** Tracking post-matric scholarships, 14-digit OTR steps, and institute verification dates.
-- **Farmers:** Checking micro-irrigation / drip subsidy eligibility, land extract requirements, and officer inspection timelines.
-- **Women & Self-Help Group (SHG) Members:** Exploring DAY-NRLM / Lakhpati Didi credit linkage, revolving funds, and livelihood planning steps.
-- **Job Seekers & Youth:** Finding free certified vocational training (PMKVY 4.0) via Skill India Digital Hub.
-- **First-Time Urban Homebuyers:** Reviewing PMAY-U 2.0 Interest Subsidy Scheme (ISS) income tiers and loan requirements.
-- **Senior Citizens & Families:** Accessing Ayushman Bharat PM-JAY / Vay Vandana (70+) health cover and IGNOAPS pension guidance.
+- Simplify access to accurate government scheme details, benefits, and deadlines.
+- Help citizens check eligibility upfront using age, income, occupation, and state.
+- Reduce application errors with auto-saved document checklists and numbered steps.
+- Work smoothly offline while saving bookmarks, progress, and language preferences locally.
 
 ---
 
 ## Key Features
 
-- **Animated Splash & Custom Branding:** Blue-green-white animated splash screen with tagline *"Government schemes made simple"* and full Android adaptive + legacy launcher icons (`assets/icon.png` and `mipmap-*`).
-- **3-Step Onboarding with Language Selection:** Introduces scheme search, bookmarking, eligibility, and document checklists with live **English / தமிழ்** switching.
-- **Authentication & Guest Mode:** Login, citizen registration, forgot-password reset, form validation, and instant **Continue as Guest** access.
-- **Home Dashboard:** Live search bar, gradient readiness hero banner, quick cards (**Eligibility Checker**, **Activity Tracker**, **Compare Schemes**), categories strip, saved schemes strip, popular schemes, and notification inbox bell.
+- **Animated Splash & Adaptive Icon:** Custom blue-green-white bookmark and civic emblem across Android adaptive and legacy launcher densities, paired with an animated splash screen.
+- **3-Step Onboarding & Language Selection:** Explains scheme search, bookmarking, eligibility, and document checklists with live **English / தமிழ்** switching.
+- **Local Authentication:** Email/password login, citizen registration, forgot-password reset, input validation, profile editing, and **Continue as Guest**.
+- **Home Dashboard:** Quick search bar, readiness hero banner, category strip, saved schemes strip, popular schemes, and notification bell.
 - **7 Citizen Categories:** Education, Agriculture, Healthcare, Women, Employment, Housing, and Senior Citizen.
-- **Multi-Field Search:** Real-time multi-token search by scheme name, category, department, and citizen keywords.
-- **Verified Scheme Details:** Displays benefits, clear citizen examples, eligibility criteria, interactive required documents checklist, numbered application steps, tap-to-copy official `.gov.in` / `.nic.in` portal links, verification dates, and actionable checklist steps.
-- **Bookmarks & Saved Schemes Page:** Persistent add/remove bookmarking with Undo support, saved-scheme search, readiness (`In Progress` / `Ready`) & category filters, and Clear All confirmation.
-- **Eligibility Checker:** Matches schemes using age, annual household income, occupation, and state/UT with detailed matched and unmatched reasons.
-- **Scheme Comparison:** Side-by-side comparison of any two schemes across **Benefits**, **Eligibility**, **Documents**, and **Application Process**.
-- **Activity Tracker:** Tracks bookmarked schemes, completed checklists, recently viewed schemes, and per-scheme application stages (`Bookmarked` → `Preparing Docs` → `Submitted` → `Under Verification` → `Approved`).
-- **Local Notifications:** Supports **Reminders**, **Scheme Updates**, **Pending Documents**, and **Deadlines** with category filters, notification history, and customizable settings.
-- **Tamil & English Localization:** Full bilingual UI across screens, menus, buttons, notifications, and a searchable **Help & FAQ** section.
-- **Profile & Settings:** Profile editing, saved language preference, notification switches, bilingual privacy policy, and logout.
+- **Scheme Comparison & Help:** Side-by-side comparison of any two schemes plus a searchable bilingual **Help & FAQ** section.
+
+---
+
+## 5 Working Functionalities
+
+1. **Multi-Field Scheme Search & Filtering (`SchemesScreen` + `SchemeBookmark.matchesQuery`):**  
+   Searches across scheme name, category, department, benefits, eligibility, documents, and keywords, with quick keyword chips and category/saved filters.
+2. **Persistent Bookmarking & Saved Schemes Manager (`BookmarkStore` + `HistoryScreen`):**  
+   Lets users add, remove (with Undo), search, filter (`All` / `In Progress` / `Ready` and by category), or clear all bookmarked schemes with automatic local storage.
+3. **Interactive Eligibility Checker (`EligibilityCheckerScreen` + `EligibilityEvaluator`):**  
+   Evaluates schemes against user-entered age, annual household income, occupation, and state/UT, showing clear matched and unmatched reasons.
+4. **Auto-Saved Document Checklist & Official Guidance (`SchemeDetailScreen` + `GuideScreen`):**  
+   Tracks per-scheme required documents and numbered application steps with automatic progress saving, verification dates, and tap-to-copy `.gov.in` / `.nic.in` portal links.
+5. **Activity Tracker, Local Notifications & Tamil/English Localization (`ActivityTrackerScreen`, `NotificationsScreen`, `AppStrings`):**  
+   Records recently viewed schemes, completed checklists, and application stages (`Bookmarked` → `Approved`), manages local reminders/updates/pending-doc/deadline alerts with settings and history, and switches all UI text and alerts between English and Tamil.
+
+---
+
+## End Users
+
+- **Students:** Checking post-matric scholarship rules, 14-digit OTR steps, and verification dates.
+- **Farmers:** Reviewing micro-irrigation drip/sprinkler subsidies and land extract requirements.
+- **Women & SHG Members:** Exploring DAY-NRLM & Lakhpati Didi revolving funds and credit linkage.
+- **Youth & Job Seekers:** Discovering free certified skill courses on Skill India Digital Hub.
+- **First-Time Urban Homebuyers:** Checking PMAY-U 2.0 Interest Subsidy Scheme tiers and documents.
+- **Senior Citizens & Families:** Accessing Ayushman Bharat PM-JAY (including 70+ Vay Vandana) and IGNOAPS pension details.
 
 ---
 
 ## Technologies Used
 
-| Category | Technology / Tool |
+| Layer | Technology / Package |
 | :--- | :--- |
 | **Framework & Language** | Flutter, Dart (`^3.14.3`) |
-| **UI System** | Material 3 (`material_ui: ^1.14.0`), custom `AppTheme` (light + dark) |
-| **Local Storage** | `shared_preferences: ^2.5.3` backed by `SaveviaDatabase` |
-| **Security & Integrity** | `SecurityCodec` (salted key-stretched verifiers & `sv1` MAC-sealed records) |
+| **UI & Theme** | Material 3 (`material_ui: ^1.14.0`), custom light & dark themes |
+| **Local Storage** | `shared_preferences: ^2.5.3` |
+| **Database & Security** | `SaveviaDatabase` (`schemaVersion = 1`) + `SecurityCodec` (`sv1` salted key stretching & MAC-sealed records) |
 | **Testing & Linting** | `flutter_test`, `flutter_lints: ^6.0.0` |
-| **App Icon & Branding** | Custom `assets/icon.png` (`1024×1024`) + Android adaptive & density mipmaps |
+| **Icons** | Custom `assets/icon.png` (`1024×1024`) + Android `mipmap-anydpi-v26` adaptive icons |
 
 ---
 
-## Database Architecture (`SaveviaDatabase`)
+## Technical Flow & Architecture
 
-Savevia uses an offline-first, sealed local database ([`savevia_database.dart`](Source-Code/lib/services/savevia_database.dart)) at schema version `1`. Sensitive user, session, scheme, checklist, preference, and activity records are serialized and protected with `SecurityCodec.seal(...)` (`sv1.<nonce>.<ciphertext>.<mac>`), rejecting tampered payloads on read.
-
-| Table / Collection | Stored Data |
-| :--- | :--- |
-| **Users & Session** | Citizen profiles (`name`, `email`, per-user `salt`, stretched `verifier`, `isGuest`) and active session |
-| **Schemes** | Seeded verified government schemes + user-added custom scheme bookmarks |
-| **Bookmarks** | Saved scheme IDs persisted immediately on add, remove, or clear-all |
-| **Checklist** | Completed action steps, per-scheme ready documents, and Guide document checks |
-| **Preferences** | Saved language (`en` / `ta`), onboarding completion flag, and `NotificationSettings` |
-| **Activity History** | Recently viewed scheme IDs, per-scheme `ApplicationStage`, notification history, and `ActivityRecord` events |
-
----
-
-## Application Workflow
+Savevia follows a clean **3-layer offline-first architecture**:
 
 ```text
-1. Launch & Branding   ──► Animated Savevia Splash Screen ("Government schemes made simple")
-2. First-Run Setup     ──► 3-Step Onboarding + Language Selection (English / தமிழ்)
-3. Access              ──► Sign In, Register, Forgot Password, or Continue as Guest
-4. Discover & Check    ──► Home Dashboard ─► Search / Categories / Eligibility Checker / Compare Schemes
-5. Prepare & Track     ──► Scheme Details ─► Check Required Documents & Action Steps ─► Copy Official .gov.in Link
-6. Monitor Progress    ──► Saved Schemes, Activity Tracker (stages & recent views) & Local Notifications
+  UI Screens & Widgets (lib/screens/, lib/widgets/, lib/l10n/AppStrings)
+           │
+           ▼  ChangeNotifier updates & user actions
+  State Stores & Validators (AuthStore, BookmarkStore, AuthValidators)
+           │
+           ▼  Typed snapshots & MAC-sealed sv1 envelopes
+  Local Database Engine (SaveviaDatabase + SecurityCodec ──► SharedPreferences)
+```
+
+### User Flow
+```text
+SplashScreen ──► OnboardingScreen (Language Choice) ──► AuthScreen (Login / Register / Guest)
+                                                               │
+                                                               ▼
+                       Main 4-Tab Shell: [ Home | Schemes | Saved | Guide ]
+                          ├──► EligibilityCheckerScreen
+                          ├──► SchemeComparisonScreen
+                          ├──► SchemeDetailScreen (Checklist, Links, Dates, Stage)
+                          ├──► ActivityTrackerScreen
+                          ├──► NotificationsScreen (Inbox, History, Settings)
+                          └──► ProfileSettingsScreen (Edit Profile, Language, Privacy, Logout)
+```
+
+### Local Database Tables (`SaveviaDatabase`)
+- **Users & Session:** Salted key-stretched credential verifiers (`StoredUserRecord`) and active session.
+- **Schemes:** Seeded official schemes plus user-added custom scheme bookmarks.
+- **Bookmarks:** Saved scheme IDs.
+- **Checklist:** Completed action steps, per-scheme ready documents, and Guide readiness checks.
+- **Preferences:** Saved language (`en` / `ta`), onboarding flag, and `NotificationSettings`.
+- **Activity History:** Recently viewed scheme IDs, per-scheme `ApplicationStage`, notification history, and `ActivityRecord` events.
+
+---
+
+## Folder Tree Diagram
+
+```text
+Savevia-moc/
+├── Source-Code/
+│   ├── android/                         # Android manifest, adaptive icons & Gradle config
+│   ├── lib/
+│   │   ├── l10n/
+│   │   │   └── app_strings.dart         # English & Tamil UI strings and FAQs
+│   │   ├── models/
+│   │   │   ├── app_language.dart        # Language enum & onboarding localization
+│   │   │   ├── eligibility_profile.dart # Age/income/occupation/state evaluator
+│   │   │   ├── scheme_bookmark.dart     # Scheme model, 7 categories & verified data
+│   │   │   └── scheme_notification.dart # Notification categories, settings & alerts
+│   │   ├── screens/
+│   │   │   ├── splash_screen.dart
+│   │   │   ├── onboarding_screen.dart
+│   │   │   ├── auth_screen.dart
+│   │   │   ├── dashboard_screen.dart
+│   │   │   ├── schemes_screen.dart
+│   │   │   ├── add_scheme_sheet.dart
+│   │   │   ├── scheme_detail_screen.dart
+│   │   │   ├── history_screen.dart
+│   │   │   ├── eligibility_checker_screen.dart
+│   │   │   ├── scheme_comparison_screen.dart
+│   │   │   ├── activity_tracker_screen.dart
+│   │   │   ├── notifications_screen.dart
+│   │   │   ├── guide_screen.dart
+│   │   │   └── profile_settings_screen.dart
+│   │   ├── services/
+│   │   │   ├── savevia_database.dart    # Sealed local database & SecurityCodec
+│   │   │   ├── auth_store.dart          # Auth, guest login & profile updates
+│   │   │   └── bookmark_store.dart      # Bookmarks, checklists, tracker & alerts
+│   │   ├── theme/
+│   │   │   └── app_theme.dart           # Blue-green-white Material 3 themes
+│   │   ├── utils/
+│   │   │   └── auth_validators.dart     # Form validation rules
+│   │   ├── widgets/                     # Hero banner, SchemeCard, animations & tiles
+│   │   ├── app.dart                     # App root & 4-tab NavigationBar
+│   │   └── main.dart                    # Application entry point
+│   ├── test/
+│   │   └── widget_test.dart             # 19 unit & widget tests
+│   ├── web/                             # Web manifest, index.html & icons
+│   └── pubspec.yaml
+├── apk/
+│   └── README.md                        # Release APK instructions & output folder
+├── assets/
+│   ├── icon.png                         # 1024×1024 Savevia launcher icon
+│   └── screenshots/
+├── setup/                               # Project setup & workflow instructions
+├── CHANGELOG.md                         # Progression commit history
+├── PROMPT.md
+└── README.md
 ```
 
 ---
 
-## Installation & Build Instructions
+## Installation & Execution Steps
 
 ### Prerequisites
-- **Flutter SDK** (latest stable supporting Dart `^3.14.3`)
-- **Android Studio / Android SDK & JDK 17** (for Android APK/AAB builds)
-- **Git**
+- Flutter SDK (supporting Dart `^3.14.3`)
+- Android Studio / Android SDK & JDK 17 (for Android builds)
+- Git
 
-### Run Locally
+### Steps to Run & Test
 ```bash
 # 1. Clone the repository
 git clone https://github.com/yazhini25bscit-crypto/Savevia-moc.git
 cd Savevia-moc/Source-Code
 
-# 2. Install Flutter dependencies
+# 2. Install dependencies
 flutter pub get
 
-# 3. Verify static analysis and tests
+# 3. Run static analysis and tests
 flutter analyze
 flutter test
 
@@ -125,34 +199,4 @@ cd Source-Code
 flutter build apk --release
 Copy-Item build\app\outputs\flutter-apk\app-release.apk ..\apk\Savevia-1.0.0.apk
 ```
-
-Install onto a connected Android device:
-```powershell
-adb install -r ..\apk\Savevia-1.0.0.apk
-```
-
----
-
-## Project Structure
-
-```text
-.
-├── Source-Code/
-│   ├── android/                 # Android manifest, adaptive icons, and Gradle config
-│   ├── lib/
-│   │   ├── l10n/                # Tamil & English AppStrings & FAQs
-│   │   ├── models/              # SchemeBookmark, EligibilityProfile, SchemeNotification, AppLanguage
-│   │   ├── screens/             # Splash, Onboarding, Auth, Home, Schemes, Saved, Guide, Details, Tracker, Comparison, Settings
-│   │   ├── services/            # SaveviaDatabase, AuthStore, BookmarkStore
-│   │   ├── theme/               # Blue-green-white Material 3 light & dark themes
-│   │   ├── utils/               # AuthValidators
-│   │   └── widgets/             # Hero banner, SchemeCard, FadeSlideIn, NotificationsSheet, OfficialLinkTile
-│   ├── test/widget_test.dart    # 19 unit & widget tests
-│   └── pubspec.yaml
-├── apk/                         # Target folder for compiled Savevia-1.0.0.apk
-├── assets/
-│   ├── icon.png                 # 1024×1024 Savevia launcher icon
-│   └── screenshots/             # App screenshots
-├── CHANGELOG.md
-└── README.md
-```
+*(Note: No prebuilt `.apk` binary is committed to `apk/`; run the commands above on a machine with Flutter and Android SDK installed to generate it.)*

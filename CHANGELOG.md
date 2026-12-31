@@ -4,6 +4,24 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [9e02cad] - 2026-12-31 12:14:22 IST
+
+- **Progression**: `9d6479b` --> `95e9b2a` --> `9e02cad`
+- **Old Commit Hash**: `9d6479b` (changelog commit: `95e9b2a`)
+- **New Commit Hash**: `9e02cad`
+- **Timestamp (IST)**: `2026-12-31 12:14:22 IST`
+- **Commit Message**: `feat(listing): add SchemeCard displaying department, description, eligibility preview, and bookmark pill`
+
+### Progression Summary
+Designed SchemeCard with category gradient icon, benefit pill, department row, and description.
+Added inline Eligibility preview inset and citizen example strip on listing cards.
+Added animated top-right bookmark icon and footer Bookmark/Bookmarked toggle pill.
+
+### Keylogger Report
+Confirmed .log session file presence in setup/keylogger/Windows/logs/ during this checkpoint.
+Keylogger log contents were intentionally not accessed or read per repository policy.
+
+---
 ## [9d6479b] - 2026-12-31 12:14:20 IST
 
 - **Progression**: `6a156d2` --> `5557596` --> `9d6479b`

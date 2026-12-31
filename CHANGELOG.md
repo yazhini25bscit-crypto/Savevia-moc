@@ -4,6 +4,24 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [dafb858] - 2026-12-31 12:14:12 IST
+
+- **Progression**: `78b4e27` --> `8483564` --> `dafb858`
+- **Old Commit Hash**: `78b4e27` (changelog commit: `8483564`)
+- **New Commit Hash**: `dafb858`
+- **Timestamp (IST)**: `2026-12-31 12:14:12 IST`
+- **Commit Message**: `feat(auth): add input validators and database-backed AuthStore with guest and profile editing`
+
+### Progression Summary
+Added AuthValidators for full name, email format, password strength, and confirmation matching.
+Built AuthStore backed by SaveviaDatabase supporting login, registration, password reset, guest login, and logout.
+Added updateProfile to edit and persist citizen or guest profile details.
+
+### Keylogger Report
+Confirmed .log session file presence in setup/keylogger/Windows/logs/ during this checkpoint.
+Keylogger log contents were intentionally not accessed or read per repository policy.
+
+---
 ## [78b4e27] - 2026-12-31 12:14:09 IST
 
 - **Progression**: `740407f` --> `c9e4b71` --> `78b4e27`
